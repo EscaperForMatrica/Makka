@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Для Макки ❤️</title>
+
+  <!-- Шрифт Montserrat. Если интернета нет — подставится системный шрифт. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Фоновые слои ===== -->
+  <!-- Северное сияние: медленно плывущие размытые пятна -->
+  <div class="aurora">
+    <span class="aurora__blob aurora__blob--1"></span>
+    <span class="aurora__blob aurora__blob--2"></span>
+    <span class="aurora__blob aurora__blob--3"></span>
+    <span class="aurora__blob aurora__blob--4"></span>
+  </div>
+
+  <!-- Звёздное небо и светящиеся частицы -->
+  <canvas id="particles"></canvas>
+
+  <!-- Едва заметные сердечки, плывущие вверх -->
+  <div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+
+  <!-- Конфетти поверх всего (клики не перехватывает) -->
+  <canvas id="confetti"></canvas>
+
+  <!-- ===== Кнопка музыки ===== -->
+  <button id="musicToggle" class="music-btn" aria-label="Включить или выключить музыку" title="Музыка">
+    <span class="music-btn__icon">🎵</span>
+    <span class="music-btn__off">✕</span>
+  </button>
+
+  <!-- ===== Сцены ===== -->
+  <main id="stage" class="stage">
+
+    <!-- ---------- Экран 1: приветствие ---------- -->
+    <section class="scene is-active" data-scene="intro">
+      <div class="card glass">
+        <div class="card__glow"></div>
+        <h1 class="title">Привет, Макка <span class="beat">❤️</span></h1>
+        <p class="text">
+          Перед тобой небольшое путешествие.<br />
+          Оно расскажет тебе то, что невозможно описать одним сообщением.
+        </p>
+        <div class="actions">
+          <button class="btn btn--primary" data-action="start">❤️ Начать</button>
+          <!-- Эту кнопку поймать невозможно — логика в script.js -->
+          <button class="btn btn--ghost btn--runaway" id="noBtn">🙈 Нет</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Экран 2: вопрос ---------- -->
+    <section class="scene" data-scene="ask">
+      <div class="card glass">
+        <div class="card__glow"></div>
+        <p class="text text--lg glow-text">
+          Ты хочешь узнать,<br />
+          кто ты для меня?
+        </p>
+        <div class="actions">
+          <button class="btn btn--primary" data-action="next">✨ Хочу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Цепочка карточек (текст подставляется скриптом) ---------- -->
+    <section class="scene" data-scene="chain">
+      <div class="card glass">
+        <div class="card__glow"></div>
+        <p class="text text--lg glow-text" id="chainText"></p>
+        <div class="actions">
+          <button class="btn btn--primary" id="chainNext" data-action="chain-next">Дальше →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Предпоследний экран ---------- -->
+    <section class="scene" data-scene="prefinal">
+      <div class="card glass">
+        <div class="card__glow"></div>
+        <p class="text text--xl glow-text">
+          Спасибо за то,<br />
+          что ты есть
+        </p>
+        <div class="actions">
+          <button class="btn btn--primary btn--big" data-action="final">Далее →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Финальный экран ---------- -->
+    <section class="scene scene--final" data-scene="final">
+      <div class="final">
+        <div class="heart" id="bigHeart" aria-hidden="true">
+          <div class="heart__core">❤️</div>
+          <div class="heart__glow"></div>
+        </div>
+        <h2 class="final__title final__title--long" id="typeMain"></h2>
+        <p class="final__sub" id="typeSub"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
